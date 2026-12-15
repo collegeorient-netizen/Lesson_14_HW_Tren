@@ -1,0 +1,1151 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр русских слов (Уроки 7–12)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --m-color: #2563eb;
+      --m-bg: #eff6ff;
+      --f-color: #db2777;
+      --f-bg: #fdf2f8;
+      --n-color: #059669;
+      --n-bg: #ecfdf5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Noto Sans JP", "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .lesson-filter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .word-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+
+    .word-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .card-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+
+    .lesson-tag {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .gender-badge {
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .g-m { background: var(--m-bg); color: var(--m-color); }
+    .g-f { background: var(--f-bg); color: var(--f-color); }
+    .g-n { background: var(--n-bg); color: var(--n-color); }
+
+    .emoji-art {
+      font-size: 3.4rem;
+      margin: 6px 0 10px;
+      line-height: 1.1;
+      user-select: none;
+    }
+
+    .ru-word {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .trans-main {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .trans-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      min-height: 2.4em;
+    }
+
+    .audio-row {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .btn-audio {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .btn-audio:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-audio.primary-audio {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-audio.primary-audio:hover {
+      background: var(--primary-dark);
+    }
+
+    .exercise-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .score-pill {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .prompt-area {
+      margin: 16px 0 22px;
+    }
+
+    .prompt-emoji {
+      font-size: 4rem;
+      margin-bottom: 8px;
+    }
+
+    .prompt-word {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .prompt-hint {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .listen-hero {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 8px;
+      flex-wrap: wrap;
+    }
+
+    .big-speaker-btn {
+      padding: 16px 26px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .big-speaker-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .slow-speaker-btn {
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .slow-speaker-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .opt-emoji {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .opt-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .opt-btn.correct .opt-sub {
+      color: #166534;
+    }
+
+    .gender-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .g-choice {
+      padding: 16px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.15s;
+    }
+
+    .g-choice:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .g-choice.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .g-choice.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .slots-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0;
+      min-height: 52px;
+    }
+
+    .letter-slot {
+      width: 44px;
+      height: 50px;
+      border-bottom: 3px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .letter-slot.filled {
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .letter-slot.solved {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .pool-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 20px;
+    }
+
+    .tile-btn {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .tile-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .tile-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .feedback-msg {
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .feedback-msg.ok { color: var(--success); }
+    .feedback-msg.err { color: var(--danger); }
+
+    .next-btn {
+      padding: 11px 24px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .next-btn:hover { background: var(--primary-dark); }
+
+    .tts-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="top-bar">
+      <div>
+        <h1 id="ui-title">Тренажёр русских слов (Уроки 7–12)</h1>
+        <div class="subtitle" id="ui-subtitle">Ударения, род существительных, озвучка и упражнения</div>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">Русский</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">繁體中文</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="tabs">
+        <button class="tab-btn active" data-mode="cards" onclick="setMode('cards')" id="tab-cards">Карточки</button>
+        <button class="tab-btn" data-mode="listen" onclick="setMode('listen')" id="tab-listen">🎧 Аудирование</button>
+        <button class="tab-btn" data-mode="quiz" onclick="setMode('quiz')" id="tab-quiz">Тест: Перевод</button>
+        <button class="tab-btn" data-mode="gender" onclick="setMode('gender')" id="tab-gender">Род (он/она/оно)</button>
+        <button class="tab-btn" data-mode="builder" onclick="setMode('builder')" id="tab-builder">Сборка слова</button>
+      </div>
+
+      <div class="lesson-filter">
+        <label for="lesson-select" id="ui-lesson-label">Урок:</label>
+        <select id="lesson-select" onchange="changeLesson()">
+          <option value="all" id="opt-all">Все (7–12)</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="tts-note" id="ui-tts-note">
+    Озвучка работает через встроенный синтезатор речи браузера (Web Speech API, ru-RU).
+  </div>
+</div>
+
+<script>
+const VOCAB = [
+  { id: 1,  ru: "брат",        gender: "m", lesson: 7,  emoji: "👦", zh: "兄弟",       ja: "兄弟（兄・弟）",       vi: "anh em trai" },
+  { id: 2,  ru: "сестра́",     gender: "f", lesson: 7,  emoji: "👧", zh: "姊妹",       ja: "姉妹（姉・妹）",       vi: "chị em gái" },
+  { id: 3,  ru: "пограни́чник", gender: "m", lesson: 8,  emoji: "👮‍♂️", zh: "邊防人員",   ja: "国境警備官",           vi: "bộ đội biên phòng" },
+  { id: 4,  ru: "тамо́жня",     gender: "f", lesson: 10, emoji: "🛃", zh: "海關",       ja: "税関",                 vi: "hải quan" },
+  { id: 5,  ru: "дождь",       gender: "m", lesson: 11, emoji: "🌧️", zh: "雨",         ja: "雨",                   vi: "mưa" },
+  { id: 6,  ru: "карто́шка",    gender: "f", lesson: 11, emoji: "🥔", zh: "馬鈴薯",     ja: "じゃがいも",           vi: "khoai tây" },
+  { id: 7,  ru: "смета́на",     gender: "f", lesson: 11, emoji: "🥣", zh: "酸奶油",     ja: "サワークリーム",       vi: "kem chua" },
+  { id: 8,  ru: "ба́бушка",     gender: "f", lesson: 7,  emoji: "👵", zh: "奶奶、外婆", ja: "おばあさん（祖母）",   vi: "bà (nội, ngoại)" },
+  { id: 9,  ru: "де́душка",     gender: "m", lesson: 7,  emoji: "👴", zh: "爺爺、外公", ja: "おじいさん（祖父）",   vi: "ông (nội, ngoại)" },
+  { id: 10, ru: "па́спорт",     gender: "m", lesson: 8,  emoji: "🛂", zh: "護照",       ja: "パスポート",           vi: "hộ chiếu" },
+  { id: 11, ru: "самолёт",     gender: "m", lesson: 8,  emoji: "✈️", zh: "飛機",       ja: "飛行機",               vi: "máy bay" },
+  { id: 12, ru: "бага́ж",       gender: "m", lesson: 8,  emoji: "🧳", zh: "托運行李",   ja: "受託手荷物",           vi: "hành lý ký gửi" },
+  { id: 13, ru: "пило́т",       gender: "m", lesson: 10, emoji: "🧑‍✈️", zh: "機師",       ja: "パイロット",           vi: "phi công" },
+  { id: 14, ru: "стюарде́сса",  gender: "f", lesson: 10, emoji: "👩‍✈️", zh: "空服員",     ja: "客室乗務員",           vi: "tiếp viên hàng không" },
+  { id: 15, ru: "такси́",       gender: "n", lesson: 10, emoji: "🚕", zh: "計程車",     ja: "タクシー",             vi: "xe taxi" },
+  { id: 16, ru: "борщ",        gender: "m", lesson: 11, emoji: "🍲", zh: "紅菜湯",     ja: "ボルシチ",             vi: "súp củ dền (borscht)" },
+  { id: 17, ru: "свёкла",      gender: "f", lesson: 11, emoji: "🍠", zh: "甜菜根",     ja: "ビーツ（赤カブ）",     vi: "củ dền đỏ" },
+  { id: 18, ru: "капу́ста",     gender: "f", lesson: 11, emoji: "🥬", zh: "高麗菜",     ja: "キャベツ",             vi: "bắp cải" },
+  { id: 19, ru: "самова́р",     gender: "m", lesson: 12, emoji: "🫖", zh: "俄式茶炊",   ja: "サモワール",           vi: "ấm samovar" },
+  { id: 20, ru: "варе́нье",     gender: "n", lesson: 12, emoji: "🍓", zh: "果醬",       ja: "ジャム（果実煮）",     vi: "mứt quả" }
+];
+
+const I18N = {
+  ru: {
+    title: "Тренажёр русских слов (Уроки 7–12)",
+    subtitle: "Ударения, род существительных, озвучка и упражнения",
+    tabCards: "Карточки",
+    tabListen: "🎧 Аудирование",
+    tabQuiz: "Тест: Перевод",
+    tabGender: "Род (он/она/оно)",
+    tabBuilder: "Сборка слова",
+    lessonLabel: "Урок:",
+    optAll: "Все (7–12)",
+    lessonPrefix: "Урок",
+    listen: "Слушать",
+    slow: "Медленно",
+    g_m: "м. р. (он)",
+    g_f: "ж. р. (она)",
+    g_n: "ср. р. (оно)",
+    score: "Счёт",
+    next: "Дальше →",
+    correct: "✅ Правильно!",
+    wrong: "❌ Неправильно. Правильный ответ:",
+    listenPrompt: "Послушайте слово и выберите правильный вариант:",
+    listenAgain: "🔊 Послушать ещё раз",
+    quizPrompt: "Выберите правильный перевод слова:",
+    genderPrompt: "Определите род существительного:",
+    builderPrompt: "Соберите русское слово из букв:",
+    clear: "Очистить",
+    ttsNote: "Озвучка работает через встроенный синтезатор речи браузера (Web Speech API, ru-RU)."
+  },
+  zh: {
+    title: "俄語單字練習器（第 7–12 課）",
+    subtitle: "重音標示、名詞性屬、語音朗讀與互動測驗",
+    tabCards: "單字卡",
+    tabListen: "🎧 聽力練習",
+    tabQuiz: "字義測驗",
+    tabGender: "名詞性屬 (он/она/оно)",
+    tabBuilder: "拼字練習",
+    lessonLabel: "課別：",
+    optAll: "全部 (7–12)",
+    lessonPrefix: "第",
+    lessonSuffix: "課",
+    listen: "發音",
+    slow: "慢速",
+    g_m: "陽性 м. р. (он)",
+    g_f: "陰性 ж. р. (она)",
+    g_n: "中性 ср. р. (оно)",
+    score: "得分",
+    next: "下一題 →",
+    correct: "✅ 答對了！",
+    wrong: "❌ 答錯了。正確答案：",
+    listenPrompt: "請仔細聽發音，並選出正確的單字與圖片：",
+    listenAgain: "🔊 再聽一次",
+    quizPrompt: "請選出正確的中文翻譯：",
+    genderPrompt: "請判斷此名詞的詞性：",
+    builderPrompt: "請用字母拼出正確的俄語單字：",
+    clear: "清除",
+    ttsNote: "語音功能使用瀏覽器內建語音合成器（Web Speech API, ru-RU）。"
+  },
+  ja: {
+    title: "ロシア語単語トレーナー（第7〜12課）",
+    subtitle: "アクセント記号・名詞の性・音声読み上げ・練習問題",
+    tabCards: "単語カード",
+    tabListen: "🎧 リスニング",
+    tabQuiz: "意味クイズ",
+    tabGender: "名詞の性 (он/она/оно)",
+    tabBuilder: "単語並べ替え",
+    lessonLabel: "課：",
+    optAll: "すべて (7–12)",
+    lessonPrefix: "第",
+    lessonSuffix: "課",
+    listen: "発音",
+    slow: "ゆっくり",
+    g_m: "男性 м. р. (он)",
+    g_f: "女性 ж. р. (она)",
+    g_n: "中性 ср. р. (оно)",
+    score: "スコア",
+    next: "次へ →",
+    correct: "✅ 正解！",
+    wrong: "❌ 不正解。正解：",
+    listenPrompt: "音声を聞いて、正しいイラストと意味を選んでください：",
+    listenAgain: "🔊 もう一度聞く",
+    quizPrompt: "正しい日本語訳を選んでください：",
+    genderPrompt: "この名詞の性を選んでください：",
+    builderPrompt: "文字を並べてロシア語の単語を作ってください：",
+    clear: "リセット",
+    ttsNote: "音声はブラウザ内蔵の音声合成機能（Web Speech API, ru-RU）を使用しています。"
+  },
+  vi: {
+    title: "Luyện từ vựng tiếng Nga (Bài 7–12)",
+    subtitle: "Dấu trọng âm, giống của danh từ, phát âm và bài tập",
+    tabCards: "Thẻ từ vựng",
+    tabListen: "🎧 Luyện nghe",
+    tabQuiz: "Trắc nghiệm nghĩa",
+    tabGender: "Giống danh từ (он/она/оно)",
+    tabBuilder: "Ghép chữ cái",
+    lessonLabel: "Bài:",
+    optAll: "Tất cả (7–12)",
+    lessonPrefix: "Bài",
+    listen: "Nghe",
+    slow: "Chậm",
+    g_m: "Giống đực м. р. (он)",
+    g_f: "Giống cái ж. р. (она)",
+    g_n: "Giống trung ср. р. (оно)",
+    score: "Điểm",
+    next: "Tiếp theo →",
+    correct: "✅ Chính xác!",
+    wrong: "❌ Sai rồi. Đáp án đúng:",
+    listenPrompt: "Nghe phát âm và chọn hình ảnh / nghĩa đúng:",
+    listenAgain: "🔊 Nghe lại",
+    quizPrompt: "Chọn nghĩa tiếng Việt đúng của từ:",
+    genderPrompt: "Xác định giống của danh từ sau:",
+    builderPrompt: "Ghép các chữ cái thành từ tiếng Nga đúng:",
+    clear: "Xóa",
+    ttsNote: "Phát âm sử dụng bộ tổng hợp giọng nói tích hợp sẵn của trình duyệt (Web Speech API, ru-RU)."
+  }
+};
+
+let currentLang = "ru";
+let currentMode = "cards";
+let currentLesson = "all";
+
+let listenState = { score: 0, total: 0, item: null, options: [], answered: false, selectedId: null };
+let quizState = { score: 0, total: 0, item: null, options: [], answered: false, selectedId: null };
+let genderState = { score: 0, total: 0, item: null, answered: false, selected: null };
+let builderState = { score: 0, total: 0, item: null, cleanWord: "", tiles: [], selected: [], solved: false };
+
+function stripStress(str) {
+  return str.replace(/\u0301/g, "");
+}
+
+function speak(text, rate = 0.95) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = stripStress(text);
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = "ru-RU";
+  utter.rate = rate;
+  const voices = window.speechSynthesis.getVoices();
+  const ruVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ru"));
+  if (ruVoice) utter.voice = ruVoice;
+  window.speechSynthesis.speak(utter);
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+function getFilteredVocab() {
+  if (currentLesson === "all") return VOCAB;
+  return VOCAB.filter(w => String(w.lesson) === String(currentLesson));
+}
+
+function formatLesson(num) {
+  const t = I18N[currentLang];
+  if (t.lessonSuffix) return `${t.lessonPrefix} ${num} ${t.lessonSuffix}`;
+  return `${t.lessonPrefix} ${num}`;
+}
+
+function getTranslation(item, lang) {
+  if (lang === "zh") return item.zh;
+  if (lang === "ja") return item.ja;
+  if (lang === "vi") return item.vi;
+  return `${item.zh} · ${item.ja} · ${item.vi}`;
+}
+
+function getSecondaryTranslations(item, lang) {
+  if (lang === "zh") return `🇯🇵 ${item.ja} | 🇻🇳 ${item.vi}`;
+  if (lang === "ja") return `🇹🇼 ${item.zh} | 🇻🇳 ${item.vi}`;
+  if (lang === "vi") return `🇹🇼 ${item.zh} | 🇯🇵 ${item.ja}`;
+  return "";
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+  updateUIHeaders();
+  render();
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  });
+  if (mode === "listen") nextListenQuestion();
+  else if (mode === "quiz") nextQuizQuestion();
+  else if (mode === "gender") nextGenderQuestion();
+  else if (mode === "builder") nextBuilderQuestion();
+  else render();
+}
+
+function changeLesson() {
+  currentLesson = document.getElementById("lesson-select").value;
+  if (currentMode === "listen") nextListenQuestion();
+  else if (currentMode === "quiz") nextQuizQuestion();
+  else if (currentMode === "gender") nextGenderQuestion();
+  else if (currentMode === "builder") nextBuilderQuestion();
+  else render();
+}
+
+function updateUIHeaders() {
+  const t = I18N[currentLang];
+  document.getElementById("ui-title").textContent = t.title;
+  document.getElementById("ui-subtitle").textContent = t.subtitle;
+  document.getElementById("tab-cards").textContent = t.tabCards;
+  document.getElementById("tab-listen").textContent = t.tabListen;
+  document.getElementById("tab-quiz").textContent = t.tabQuiz;
+  document.getElementById("tab-gender").textContent = t.tabGender;
+  document.getElementById("tab-builder").textContent = t.tabBuilder;
+  document.getElementById("ui-lesson-label").textContent = t.lessonLabel;
+  document.getElementById("opt-all").textContent = t.optAll;
+  document.getElementById("ui-tts-note").textContent = t.ttsNote;
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderCards() {
+  const t = I18N[currentLang];
+  const items = getFilteredVocab();
+  const app = document.getElementById("app");
+  app.innerHTML = `<div class="cards-grid">${items.map(item => `
+    <div class="word-card">
+      <div class="card-meta">
+        <span class="lesson-tag">${formatLesson(item.lesson)}</span>
+        <span class="gender-badge g-${item.gender}">${t["g_" + item.gender]}</span>
+      </div>
+      <div class="emoji-art">${item.emoji}</div>
+      <div class="ru-word">${item.ru}</div>
+      <div class="trans-main">${getTranslation(item, currentLang)}</div>
+      ${currentLang !== "ru" ? `<div class="trans-sub">${getSecondaryTranslations(item, currentLang)}</div>` : ""}
+      <div class="audio-row">
+        <button class="btn-audio primary-audio" onclick="speak('${item.ru}', 0.95)">🔊 ${t.listen}</button>
+        <button class="btn-audio" onclick="speak('${item.ru}', 0.65)">🐢 ${t.slow}</button>
+      </div>
+    </div>
+  `).join("")}</div>`;
+}
+
+function nextListenQuestion() {
+  const pool = getFilteredVocab();
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = shuffle(VOCAB.filter(w => w.id !== item.id)).slice(0, 3);
+  const options = shuffle([item, ...distractors]);
+  listenState.item = item;
+  listenState.options = options;
+  listenState.answered = false;
+  listenState.selectedId = null;
+  render();
+  speak(item.ru, 0.95);
+}
+
+function answerListen(id) {
+  if (listenState.answered) return;
+  listenState.answered = true;
+  listenState.selectedId = id;
+  listenState.total++;
+  if (id === listenState.item.id) {
+    listenState.score++;
+  }
+  render();
+}
+
+function renderListen() {
+  const t = I18N[currentLang];
+  const item = listenState.item;
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="exercise-box">
+      <div class="score-bar">
+        <span>${t.listenPrompt}</span>
+        <span class="score-pill">${t.score}: ${listenState.score} / ${listenState.total}</span>
+      </div>
+      <div class="prompt-area">
+        <div class="listen-hero">
+          <button class="big-speaker-btn" onclick="speak('${item.ru}', 0.95)">${t.listenAgain}</button>
+          <button class="slow-speaker-btn" onclick="speak('${item.ru}', 0.62)">🐢 ${t.slow}</button>
+        </div>
+      </div>
+      <div class="options-grid">
+        ${listenState.options.map(opt => {
+          let cls = "opt-btn";
+          if (listenState.answered) {
+            if (opt.id === item.id) cls += " correct";
+            else if (opt.id === listenState.selectedId) cls += " wrong";
+          }
+          return `
+            <button class="${cls}" ${listenState.answered ? "disabled" : ""} onclick="answerListen(${opt.id})">
+              <span class="opt-emoji">${opt.emoji}</span>
+              <span>${getTranslation(opt, currentLang)}</span>
+              ${listenState.answered ? `<span class="opt-sub">${opt.ru}</span>` : ""}
+            </button>
+          `;
+        }).join("")}
+      </div>
+      <div class="feedback-msg ${listenState.answered ? (listenState.selectedId === item.id ? "ok" : "err") : ""}">
+        ${listenState.answered ? (listenState.selectedId === item.id ? `${t.correct} (${item.ru})` : `${t.wrong} ${item.ru} — ${getTranslation(item, currentLang)}`) : ""}
+      </div>
+      ${listenState.answered ? `<button class="next-btn" onclick="nextListenQuestion()">${t.next}</button>` : ""}
+    </div>
+  `;
+}
+
+function nextQuizQuestion() {
+  const pool = getFilteredVocab();
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = shuffle(VOCAB.filter(w => w.id !== item.id)).slice(0, 3);
+  const options = shuffle([item, ...distractors]);
+  quizState.item = item;
+  quizState.options = options;
+  quizState.answered = false;
+  quizState.selectedId = null;
+  render();
+  speak(item.ru, 0.95);
+}
+
+function answerQuiz(id) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  quizState.selectedId = id;
+  quizState.total++;
+  if (id === quizState.item.id) {
+    quizState.score++;
+  }
+  render();
+}
+
+function renderQuiz() {
+  const t = I18N[currentLang];
+  const item = quizState.item;
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="exercise-box">
+      <div class="score-bar">
+        <span>${t.quizPrompt}</span>
+        <span class="score-pill">${t.score}: ${quizState.score} / ${quizState.total}</span>
+      </div>
+      <div class="prompt-area">
+        <div class="prompt-emoji">${item.emoji}</div>
+        <div class="prompt-word">${item.ru}</div>
+        <button class="btn-audio primary-audio" style="max-width:160px; margin: 6px auto;" onclick="speak('${item.ru}', 0.9)">🔊 ${t.listen}</button>
+      </div>
+      <div class="options-grid">
+        ${quizState.options.map(opt => {
+          let cls = "opt-btn";
+          if (quizState.answered) {
+            if (opt.id === item.id) cls += " correct";
+            else if (opt.id === quizState.selectedId) cls += " wrong";
+          }
+          return `<button class="${cls}" ${quizState.answered ? "disabled" : ""} onclick="answerQuiz(${opt.id})">${getTranslation(opt, currentLang)}</button>`;
+        }).join("")}
+      </div>
+      <div class="feedback-msg ${quizState.answered ? (quizState.selectedId === item.id ? "ok" : "err") : ""}">
+        ${quizState.answered ? (quizState.selectedId === item.id ? t.correct : `${t.wrong} ${getTranslation(item, currentLang)}`) : ""}
+      </div>
+      ${quizState.answered ? `<button class="next-btn" onclick="nextQuizQuestion()">${t.next}</button>` : ""}
+    </div>
+  `;
+}
+
+function nextGenderQuestion() {
+  const pool = getFilteredVocab();
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  genderState.item = item;
+  genderState.answered = false;
+  genderState.selected = null;
+  render();
+  speak(item.ru, 0.95);
+}
+
+function answerGender(g) {
+  if (genderState.answered) return;
+  genderState.answered = true;
+  genderState.selected = g;
+  genderState.total++;
+  if (g === genderState.item.gender) {
+    genderState.score++;
+  }
+  render();
+}
+
+function renderGender() {
+  const t = I18N[currentLang];
+  const item = genderState.item;
+  const app = document.getElementById("app");
+  const genders = ["m", "f", "n"];
+  app.innerHTML = `
+    <div class="exercise-box">
+      <div class="score-bar">
+        <span>${t.genderPrompt}</span>
+        <span class="score-pill">${t.score}: ${genderState.score} / ${genderState.total}</span>
+      </div>
+      <div class="prompt-area">
+        <div class="prompt-emoji">${item.emoji}</div>
+        <div class="prompt-word">${item.ru}</div>
+        <div class="prompt-hint">${getTranslation(item, currentLang)}</div>
+        <button class="btn-audio primary-audio" style="max-width:160px; margin: 10px auto 0;" onclick="speak('${item.ru}', 0.9)">🔊 ${t.listen}</button>
+      </div>
+      <div class="gender-btns">
+        ${genders.map(g => {
+          let cls = "g-choice";
+          if (genderState.answered) {
+            if (g === item.gender) cls += " correct";
+            else if (g === genderState.selected) cls += " wrong";
+          }
+          return `<button class="${cls}" ${genderState.answered ? "disabled" : ""} onclick="answerGender('${g}')">${t["g_" + g]}</button>`;
+        }).join("")}
+      </div>
+      <div class="feedback-msg ${genderState.answered ? (genderState.selected === item.gender ? "ok" : "err") : ""}">
+        ${genderState.answered ? (genderState.selected === item.gender ? t.correct : `${t.wrong} ${t["g_" + item.gender]}`) : ""}
+      </div>
+      ${genderState.answered ? `<button class="next-btn" onclick="nextGenderQuestion()">${t.next}</button>` : ""}
+    </div>
+  `;
+}
+
+function nextBuilderQuestion() {
+  const pool = getFilteredVocab();
+  const item = pool[Math.floor(Math.random() * pool.length)];
+  const cleanWord = stripStress(item.ru);
+  const chars = cleanWord.split("").map((ch, idx) => ({ id: idx, char: ch, used: false }));
+  builderState.item = item;
+  builderState.cleanWord = cleanWord;
+  builderState.tiles = shuffle(chars);
+  builderState.selected = [];
+  builderState.solved = false;
+  builderState.wrongAttempt = false;
+  render();
+  speak(item.ru, 0.9);
+}
+
+function pickTile(tileId) {
+  if (builderState.solved) return;
+  const tile = builderState.tiles.find(t => t.id === tileId);
+  if (!tile || tile.used) return;
+  tile.used = true;
+  builderState.selected.push(tile);
+  builderState.wrongAttempt = false;
+
+  if (builderState.selected.length === builderState.cleanWord.length) {
+    const attempt = builderState.selected.map(t => t.char).join("");
+    if (attempt === builderState.cleanWord) {
+      builderState.solved = true;
+      builderState.score++;
+      builderState.total++;
+      speak(builderState.item.ru, 0.95);
+    } else {
+      builderState.wrongAttempt = true;
+    }
+  }
+  render();
+}
+
+function removeSlot(slotIdx) {
+  if (builderState.solved) return;
+  const tile = builderState.selected[slotIdx];
+  if (!tile) return;
+  tile.used = false;
+  builderState.selected.splice(slotIdx, 1);
+  builderState.wrongAttempt = false;
+  render();
+}
+
+function clearBuilder() {
+  if (builderState.solved) return;
+  builderState.tiles.forEach(t => t.used = false);
+  builderState.selected = [];
+  builderState.wrongAttempt = false;
+  render();
+}
+
+function renderBuilder() {
+  const t = I18N[currentLang];
+  const item = builderState.item;
+  const len = builderState.cleanWord.length;
+  const slots = Array.from({ length: len }, (_, i) => builderState.selected[i] || null);
+  const app = document.getElementById("app");
+
+  app.innerHTML = `
+    <div class="exercise-box">
+      <div class="score-bar">
+        <span>${t.builderPrompt}</span>
+        <span class="score-pill">${t.score}: ${builderState.score} / ${builderState.total}</span>
+      </div>
+      <div class="prompt-area">
+        <div class="prompt-emoji">${item.emoji}</div>
+        <div class="prompt-hint" style="font-size:1.25rem; font-weight:700; color:var(--text);">${getTranslation(item, currentLang)}</div>
+        <button class="btn-audio primary-audio" style="max-width:160px; margin: 10px auto 0;" onclick="speak('${item.ru}', 0.85)">🔊 ${t.listen}</button>
+      </div>
+
+      <div class="slots-row">
+        ${slots.map((s, idx) => `
+          <div class="letter-slot ${s ? (builderState.solved ? "solved" : "filled") : ""}" onclick="removeSlot(${idx})">
+            ${s ? s.char : ""}
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="pool-row">
+        ${builderState.tiles.map(tile => `
+          <button class="tile-btn" ${tile.used || builderState.solved ? "disabled" : ""} onclick="pickTile(${tile.id})">${tile.char}</button>
+        `).join("")}
+      </div>
+
+      <div class="feedback-msg ${builderState.solved ? "ok" : (builderState.wrongAttempt ? "err" : "")}">
+        ${builderState.solved ? `${t.correct} (${item.ru})` : (builderState.wrongAttempt ? "❌" : "")}
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center;">
+        ${!builderState.solved ? `<button class="btn-audio" style="max-width:140px;" onclick="clearBuilder()">↺ ${t.clear}</button>` : ""}
+        ${builderState.solved ? `<button class="next-btn" onclick="nextBuilderQuestion()">${t.next}</button>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  if (currentMode === "cards") renderCards();
+  else if (currentMode === "listen") renderListen();
+  else if (currentMode === "quiz") renderQuiz();
+  else if (currentMode === "gender") renderGender();
+  else if (currentMode === "builder") renderBuilder();
+}
+
+updateUIHeaders();
+render();
+</script>
+</body>
+</html>

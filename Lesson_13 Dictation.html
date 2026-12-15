@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Урок 13 · Диктант · 聽寫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#3E2A47; --plum-soft:#7A6484; --bg:#FFFBF7; --card:#FFFFFF;
+  --coral:#FF8A7A; --coral-d:#E0604F; --coral-l:#FFE3DE;
+  --mint:#7FD6B8; --mint-d:#3FA985; --mint-l:#DDF5EC;
+  --butter:#FFD86B; --butter-d:#D9A826; --butter-l:#FFF4CF;
+  --lilac:#B9A2E8; --lilac-d:#8468C9; --lilac-l:#EEE7FB;
+  --line:#EFE4EA; --shadow:0 2px 10px rgba(62,42,71,.08); font-size:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'PT Sans','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--plum);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.app{width:100%;max-width:720px;padding:14px 16px 40px}
+button{font-family:inherit}
+.acc{color:var(--coral-d)}
+.ja{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo',sans-serif}
+.vi{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+body.lg-zh .ja, body.lg-zh .vi, body.lg-ja .zh, body.lg-ja .vi, body.lg-vi .zh, body.lg-vi .ja{display:none !important}
+.lgsw{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px}
+.lgsw button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.82rem;color:var(--plum);cursor:pointer}
+.lgsw button.on{background:var(--lilac);color:#fff;border-color:var(--lilac);font-weight:700}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font-size:1.25rem;line-height:1.2;flex:1}
+.top .sub{font-size:.8rem;color:var(--plum-soft)}
+.screen{display:none}.screen.active{display:block}
+.hero{background:var(--butter-l);border:1px solid #F5E6B0;border-radius:20px;padding:18px;margin-bottom:12px}
+.hero .phrase{font-size:1.4rem;font-weight:700;line-height:1.35}
+.hero .sub2{font-size:.85rem;color:var(--plum-soft);line-height:1.55;margin-top:6px}
+.modes{display:grid;gap:12px;margin-bottom:14px}
+@media (min-width:640px){.modes{grid-template-columns:1fr 1fr}}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;box-shadow:var(--shadow)}
+.mode h2{font-size:1.15rem;margin-bottom:6px}
+.mode p{font-size:.84rem;color:var(--plum-soft);line-height:1.5}
+.mode p .zh,.mode p .ja,.mode p .vi{display:block;color:var(--plum)}
+.mode.v1{border-color:var(--lilac)} .mode.v1 h2{color:var(--lilac-d)}
+.mode.v2{border-color:var(--mint)} .mode.v2 h2{color:var(--mint-d)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font-size:.85rem;margin-bottom:14px}
+.panel label{display:block;font-size:.75rem;color:var(--plum-soft);margin:8px 0 5px}
+.panel select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--plum);background:#FFFDFB;font-family:inherit}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 4px;font-size:.85rem;color:var(--plum);cursor:pointer}
+.seg button.on{background:var(--lilac-d);color:#fff;border-color:var(--lilac-d)}
+.note{background:var(--mint-l);border-left:4px solid var(--mint-d);border-radius:10px;padding:8px 12px;font-size:.78rem;line-height:1.5;color:var(--plum-soft);margin-bottom:6px}
+.warn{background:var(--coral-l);border-left:4px solid var(--coral-d);border-radius:10px;padding:8px 12px;font-size:.8rem;line-height:1.5;margin-top:8px;display:none}
+.warn.show{display:block}
+.instr{background:var(--lilac-l);border-left:4px solid var(--lilac);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:14px;line-height:1.5}
+.instr .en{display:block;color:var(--plum-soft)} .instr .zh,.instr .ja,.instr .vi{display:block}
+.btn{border:none;border-radius:14px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;color:#fff;background:var(--lilac-d)}
+.btn.red{background:var(--coral-d)} .btn.mint{background:var(--mint-d)}
+.btn.ghost{background:var(--card);color:var(--plum);border:1.5px solid var(--line)}
+.btn.sm{padding:8px 13px;font-size:.88rem}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.back{background:none;border:none;color:var(--lilac-d);font-size:.85rem;cursor:pointer;margin-bottom:10px}
+/* --- с голоса --- */
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);text-align:center;padding:26px 12px;margin-bottom:14px}
+.big .num{font-size:5rem;font-weight:700;color:var(--lilac-d);line-height:1}
+.big .of{font-size:1rem;color:var(--plum-soft)}
+.big .rep{margin-top:10px;font-size:1.1rem;font-weight:700;color:var(--coral-d);min-height:1.5em}
+.big .word{margin-top:10px;font-size:2rem;font-weight:700;min-height:1.3em}
+.big .gl{font-size:.85rem;color:var(--plum-soft)}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#EADFE6;display:block}
+.dots i.done{background:var(--mint-d)} .dots i.cur{background:var(--coral-d)}
+table.key{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:1rem}
+table.key td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.key td:first-child{width:2.2em;color:var(--plum-soft);font-weight:700}
+table.key .ru{font-size:1.25rem;font-weight:700}
+table.key .gl{font-size:.8rem;color:var(--plum-soft)}
+/* --- клавиатура --- */
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px 14px;margin-bottom:12px;text-align:center}
+.item .cnt{font-size:.9rem;color:var(--plum-soft);margin-bottom:8px}
+.listen{display:inline-flex;align-items:center;gap:8px;border:none;background:var(--plum);color:#fff;font-weight:700;font-size:1.05rem;padding:13px 22px;border-radius:18px;cursor:pointer}
+.listen:disabled{opacity:.4}
+.left{font-size:.8rem;color:var(--plum-soft);margin-top:6px}
+.inp{width:100%;font-family:'PT Sans',sans-serif;font-size:1.6rem;border:2px solid var(--lilac);border-radius:14px;padding:12px 14px;color:var(--plum);background:#FFFDFB;margin-top:12px;text-align:center}
+.inp:focus{outline:none;border-color:var(--lilac-d)}
+.kbd{background:#F4EDF2;border-radius:16px;padding:8px 4px;margin:8px 0 12px;user-select:none}
+.kr{display:flex;justify-content:center;gap:4px;margin:4px 0}
+.k{flex:1;max-width:46px;min-width:0;height:46px;border:none;border-radius:9px;background:#fff;color:var(--plum);font-size:1.15rem;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12);cursor:pointer;padding:0}
+.k:active{background:var(--lilac-l)}
+.k.w{max-width:70px;flex:1.5;font-size:.9rem} .k.sp{max-width:none;flex:5;font-size:.85rem} .k.on{background:var(--lilac-d);color:#fff}
+.kopt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:.78rem;color:var(--plum-soft);margin-bottom:8px}
+.kopt label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.res{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;text-align:center;margin-bottom:12px}
+.res .score{font-size:2.4rem;font-weight:700;color:var(--mint-d)}
+ol.rl{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px 10px 34px;font-size:.95rem;line-height:1.5}
+ol.rl li{padding:8px 0;border-bottom:1px dashed var(--line)}
+ol.rl .ok{color:var(--mint-d);font-weight:700} ol.rl .bad{color:var(--coral-d);font-weight:700}
+.diff{font-size:1.15rem;font-family:'PT Sans',sans-serif}
+.diff .x{background:var(--coral-l);color:var(--coral-d);text-decoration:line-through}
+.diff .m{background:var(--butter-l);color:var(--butter-d);border-bottom:2px solid var(--butter-d)}
+.right{font-size:1.15rem;font-weight:700}
+.copy{text-align:center;font-size:.75rem;color:var(--plum-soft);margin-top:30px;padding-top:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="lgsw" id="lgsw">
+    <button data-lg="zh" onclick="setLang('zh')">中文</button>
+    <button data-lg="ja" onclick="setLang('ja')">日本語</button>
+    <button data-lg="vi" onclick="setLang('vi')">Tiếng Việt</button>
+  </div>
+  <div class="top">
+    <div style="flex:1"><h1>Урок 13 · Диктант</h1>
+      <div class="sub"><span class="zh">第13課 聽寫：第4課和第12課的單字</span><span class="ja">第13課 書き取り：第4課・第12課の単語</span><span class="vi">Bài 13 · Chính tả: từ vựng bài 4 và 12</span> · Lesson 13 dictation: words of lessons 4 and 12</div></div>
+  </div>
+
+  <!-- ===== МЕНЮ ===== -->
+  <section class="screen active" id="scr-menu">
+    <div class="hero">
+      <div class="phrase">Диктант: уроки 3 и 11</div>
+      <div class="sub2">Отку́да ты? · Я из Тайва́ня. · Вчера́ был дождь. · борщ и смета́на<br>
+        15 слов и фраз · 15 words and phrases · <span class="zh">15 個單字和句子</span><span class="ja">単語・文 15</span><span class="vi">15 từ và câu</span></div>
+    </div>
+    <div class="modes">
+      <div class="mode v1" onclick="openV1()">
+        <h2>✍️ 1. С голоса — на бумаге</h2>
+        <p>Для всего класса с компьютера преподавателя. Каждое слово звучит <b>три раза</b>. Пиши от руки в тетради.
+          <span class="en">For the whole class from the teacher’s computer. Each item is heard <b>three times</b>. Write by hand.</span>
+          <span class="zh">全班一起，用老師的電腦播放。每個單字唸<b>三次</b>。用手寫在本子上。</span>
+          <span class="ja">先生のパソコンでクラス全員に流します。各単語は<b>3回</b>読まれます。ノートに手で書いてください。</span>
+          <span class="vi">Cả lớp cùng nghe từ máy tính của thầy. Mỗi từ đọc <b>ba lần</b>. Viết tay vào vở.</span></p>
+      </div>
+      <div class="mode v2" onclick="openV2()">
+        <h2>⌨️ 2. С клавиатурой</h2>
+        <p>Каждый сам: послушай (до 3 раз) и напечатай по-русски. Проверяются буквы, <b>большая буква</b> и <b>знаки</b> (. , ?).
+          <span class="en">On your own: listen (up to 3 times) and type in Russian. Letters, <b>capital letters</b> and <b>punctuation</b> are checked.</span>
+          <span class="zh">自己做：聽（最多 3 次），用俄文打字。會檢查字母、<b>大寫</b>和<b>標點</b>（. , ?）。</span>
+          <span class="ja">一人で：聞いて（3回まで）ロシア語で入力。文字・<b>大文字</b>・<b>句読点</b>（. , ?）をチェックします。</span>
+          <span class="vi">Tự làm: nghe (tối đa 3 lần) và gõ tiếng Nga. Kiểm tra chữ, <b>chữ hoa</b> và <b>dấu câu</b> (. , ?).</span></p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="note">🎙 Пока звучит синтезированный женский голос (лучше всего — «Google русский» в Chrome). Записи преподавателя добавятся позже: два дубля голоса преподавателя + женский голос.
+        <span class="zh">目前使用合成女聲；老師的錄音之後會加上。</span><span class="ja">今は合成音声（女性）です。先生の録音は後で追加されます。</span><span class="vi">Hiện dùng giọng nữ tổng hợp; bản thu của thầy sẽ được thêm sau.</span></div>
+      <label>Голос · Voice</label>
+      <select id="voiceSel" onchange="setVoice(this.value)"></select>
+      <label>Скорость · Speed</label>
+      <div class="seg" id="speeds">
+        <button onclick="setRate(0.7,this)">Медленно</button>
+        <button class="on" onclick="setRate(0.82,this)">Обычно</button>
+        <button onclick="setRate(0.95,this)">Быстро</button>
+      </div>
+      <label>Пауза между повторами (вариант 1) · Pause between repeats</label>
+      <div class="seg" id="pauses">
+        <button onclick="setPause(3,this)">3 с</button>
+        <button class="on" onclick="setPause(6,this)">6 с</button>
+        <button onclick="setPause(10,this)">10 с</button>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="say('Вчера́ был дождь.')">🔊 Проверить голос · Test</button></div>
+      <div class="warn" id="voiceWarn">На этом устройстве нет русского голоса. · No Russian voice on this device.
+        <span class="zh">此裝置沒有俄語語音。</span><span class="ja">この端末にはロシア語の音声がありません。</span><span class="vi">Thiết bị chưa có giọng tiếng Nga.</span></div>
+    </div>
+  </section>
+
+  <!-- ===== ВАРИАНТ 1: С ГОЛОСА ===== -->
+  <section class="screen" id="scr-v1">
+    <button class="back" onclick="goMenu()">← Меню · Menu</button>
+    <div class="big">
+      <div class="num" id="v1num">1</div><div class="of" id="v1of">из 15</div>
+      <div class="rep" id="v1rep"></div>
+      <div class="word" id="v1word"></div><div class="gl" id="v1gl"></div>
+    </div>
+    <div class="dots" id="v1dots"></div>
+    <div class="row">
+      <button class="btn ghost" onclick="v1go(-1)">←</button>
+      <button class="btn red" id="v1play" onclick="v1dictate()">▶ Диктовать (3 раза)</button>
+      <button class="btn ghost" onclick="v1once()">🔊 Ещё раз</button>
+      <button class="btn" onclick="v1go(1)">Дальше →</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost sm" onclick="v1peek()">👁 Показать это слово</button>
+      <button class="btn mint sm" onclick="v1key()">✔ Ответы · Answers</button>
+    </div>
+  </section>
+  <section class="screen" id="scr-key">
+    <button class="back" onclick="show('scr-v1')">← Назад к диктанту · Back</button>
+    <div class="instr">Проверь себя: большая буква, знаки, ударение не пишем.
+      <span class="en">Check yourself: capital letters, punctuation; stress marks are not written.</span>
+      <span class="zh">自我檢查：大寫、標點；重音符號不用寫。</span><span class="ja">自己チェック：大文字・句読点。アクセント記号は書きません。</span><span class="vi">Tự kiểm tra: chữ hoa, dấu câu; không viết dấu trọng âm.</span></div>
+    <table class="key" id="keyTbl"></table>
+  </section>
+
+  <!-- ===== ВАРИАНТ 2: КЛАВИАТУРА ===== -->
+  <section class="screen" id="scr-v2">
+    <button class="back" onclick="if(confirm('Выйти в меню? · Back to menu?')) goMenu()">← Меню · Menu</button>
+    <div class="instr" id="v2instr">Нажми 🔊, послушай и напечатай. Можно слушать <b>3 раза</b>. Начинай предложение с <b>большой буквы</b>, в конце ставь <b>точку</b> или <b>?</b>.
+      <span class="en">Press 🔊, listen and type. You can listen <b>3 times</b>. Start a sentence with a <b>capital letter</b>, end it with <b>.</b> or <b>?</b></span>
+      <span class="zh">按 🔊 聽，然後打字。最多可以聽 <b>3 次</b>。句子開頭用<b>大寫</b>，句尾加<b>句點</b>或<b>問號</b>。</span>
+      <span class="ja">🔊 を押して聞き、入力してください。<b>3回</b>まで聞けます。文は<b>大文字</b>で始め、最後に<b>.</b> か <b>?</b> をつけます。</span>
+      <span class="vi">Bấm 🔊, nghe và gõ. Được nghe <b>3 lần</b>. Câu bắt đầu bằng <b>chữ hoa</b>, cuối câu có <b>dấu chấm</b> hoặc <b>?</b></span></div>
+    <div class="item">
+      <div class="cnt" id="v2cnt"></div>
+      <button class="listen" id="v2play" onclick="v2listen()">🔊 Слушать · Listen</button>
+      <div class="left" id="v2left"></div>
+      <input class="inp" id="v2in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="none">
+    </div>
+    <div class="kopt">
+      <label><input type="checkbox" id="optMap" checked> Латинская клавиатура → русские буквы (ЙЦУКЕН) · Latin keys → Cyrillic</label>
+      <label><input type="checkbox" id="optSys" onchange="toggleSys()"> Своя клавиатура телефона · Use my phone keyboard</label>
+    </div>
+    <div class="kbd" id="kbd"></div>
+    <div class="row"><button class="btn red" id="v2next" onclick="v2next()">Дальше →</button></div>
+  </section>
+  <section class="screen" id="scr-v2res">
+    <div class="res">
+      <div style="font-weight:700">Результат · Result · <span class="zh">結果</span><span class="ja">結果</span><span class="vi">Kết quả</span></div>
+      <div class="score" id="v2score"></div>
+      <div class="gl" id="v2note" style="font-size:.82rem;color:var(--plum-soft)"></div>
+    </div>
+    <ol class="rl" id="v2list"></ol>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" onclick="openV2()">↻ Ещё раз · Again</button>
+      <button class="btn ghost" onclick="goMenu()">← Меню · Menu</button>
+    </div>
+  </section>
+
+  <footer class="copy">© 2026–2046 耿華 · Все права защищены · All rights reserved · <span class="zh">版權所有</span><span class="ja">無断転載禁止</span><span class="vi">Bảo lưu mọi quyền</span></footer>
+</div>
+
+<script>
+/* ============================================================
+   УРОК 13 · ДИКТАНТ · лексика уроков 4 и 12
+   Вариант 1 — с голоса для всего класса (3 раза каждое);
+   вариант 2 — печать на клавиатуре с проверкой букв, регистра и знаков.
+   ============================================================ */
+const ITEMS = [
+ {ru:'Кто э́то?',               zh:'這是誰？',           ja:'これは誰？',        en:'Who is this?',              vi:'Đây là ai?',             l:4},
+ {ru:'Что э́то?',               zh:'這是什麼？',         ja:'これは何？',        en:'What is this?',             vi:'Đây là cái gì?',         l:4},
+ {ru:'Э́то мой друг.',          zh:'這是我的朋友。',     ja:'これは私の友達です。', en:'This is my friend.',      vi:'Đây là bạn tôi.',        l:4},
+ {ru:'Э́то моя́ подру́га.',     zh:'這是我的女性朋友。', ja:'これは私の女友達です。', en:'This is my (girl)friend.', vi:'Đây là bạn gái tôi.',   l:4},
+ {ru:'Э́то кот? — Да.',         zh:'這是貓嗎？——是。',   ja:'これは猫？——はい。', en:'Is this a cat? — Yes.',    vi:'Đây là con mèo à? — Vâng.', l:4},
+ {ru:'Э́то бана́н? — Нет.',     zh:'這是香蕉嗎？——不是。', ja:'これはバナナ？——いいえ。', en:'Is this a banana? — No.', vi:'Đây là quả chuối à? — Không.', l:4},
+ {ru:'фру́кты: бана́н и дуриа́н', zh:'水果：香蕉和榴槤', ja:'果物：バナナとドリアン', en:'fruit: banana and durian', vi:'trái cây: chuối và sầu riêng', l:4},
+ {ru:'Э́то вку́сно!',           zh:'這很好吃！',         ja:'おいしい！',        en:'It is tasty!',              vi:'Ngon quá!',              l:4},
+ {ru:'понеде́льник, вто́рник, среда́', zh:'星期一、星期二、星期三', ja:'月曜日、火曜日、水曜日', en:'Monday, Tuesday, Wednesday', vi:'thứ Hai, thứ Ba, thứ Tư', l:12},
+ {ru:'четве́рг, пя́тница',      zh:'星期四、星期五',     ja:'木曜日、金曜日',    en:'Thursday, Friday',          vi:'thứ Năm, thứ Sáu',       l:12},
+ {ru:'суббо́та и воскресе́нье', zh:'星期六和星期日',     ja:'土曜日と日曜日',    en:'Saturday and Sunday',       vi:'thứ Bảy và Chủ nhật',    l:12},
+ {ru:'Сего́дня среда́.',        zh:'今天星期三。',       ja:'今日は水曜日です。', en:'Today is Wednesday.',      vi:'Hôm nay là thứ Tư.',     l:12},
+ {ru:'В сре́ду у нас уро́к.',   zh:'星期三我們有課。',   ja:'水曜日に授業があります。', en:'We have a class on Wednesday.', vi:'Thứ Tư chúng tôi có giờ học.', l:12},
+ {ru:'Где ты был вчера́?',      zh:'你昨天在哪裡？',     ja:'昨日どこにいたの？', en:'Where were you yesterday?', vi:'Hôm qua bạn ở đâu?',     l:12},
+ {ru:'самова́р, чай и варе́нье', zh:'茶炊、茶和果醬',    ja:'サモワール、お茶とジャム', en:'samovar, tea and jam', vi:'ấm samovar, trà và mứt', l:12}
+];
+/* ---------- языки ---------- */
+const plain = s => (s||'').replace(/́/g,'');
+const acc = s => (s||'').replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])́/g,'<span class="acc">$1</span>');
+const L = (zh,ja,vi) => `<span class="zh">${zh}</span><span class="ja">${ja}</span><span class="vi">${vi}</span>`;
+let LANG='zh';
+function setLang(lg){
+  LANG=['zh','ja','vi'].includes(lg)?lg:'zh';
+  document.body.classList.remove('lg-zh','lg-ja','lg-vi'); document.body.classList.add('lg-'+LANG);
+  document.querySelectorAll('#lgsw button').forEach(b=>b.classList.toggle('on',b.dataset.lg===LANG));
+  try{localStorage.setItem('hw_lang',LANG);}catch(e){}
+}
+(function(){ let lg=null; try{lg=localStorage.getItem('hw_lang');}catch(e){} if(!lg){const n=(navigator.language||'').toLowerCase(); lg=n.startsWith('ja')?'ja':n.startsWith('vi')?'vi':'zh';} setLang(lg); })();
+function show(id){ stopAll(); document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+function goMenu(){ show('scr-menu'); }
+
+/* ============================================================
+   ЗВУК. REC['ключ'] = ['дубль 1', 'дубль 2'] (data:audio/… или путь к файлу) —
+   когда будут записи: в диктанте звучат два дубля преподавателя и затем женский голос.
+   Пока записей нет — женский синтезированный голос три раза.
+   ============================================================ */
+const REC = {};
+const recKey = t => plain(t).replace(/[«»"]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+let ruVoices=[], curVoice=null, rate=0.82, pauseS=6, token=0, curAudio=null;
+const FEMALE=['google русский','milena','katya','irina','svetlana','ekaterina','alena','tatyana','anna','daria','polina','female'];
+const MALE=['yuri','dmitry','pavel','maxim','sergey','male'];
+function refreshVoices(){
+  const vs=(window.speechSynthesis?speechSynthesis.getVoices():[])||[];
+  ruVoices=vs.filter(v=>(v.lang||'').toLowerCase().replace('_','-').startsWith('ru'));
+  if(!curVoice||ruVoices.indexOf(curVoice)<0){
+    const nm=v=>(v.name||'').toLowerCase(); curVoice=null;
+    for(const p of FEMALE){ const v=ruVoices.find(v=>nm(v).includes(p)); if(v){curVoice=v;break;} }
+    if(!curVoice) curVoice=ruVoices.find(v=>!MALE.some(m=>nm(v).includes(m)))||ruVoices[0]||null;
+  }
+  const sel=document.getElementById('voiceSel'); sel.innerHTML='';
+  if(!ruVoices.length){ sel.innerHTML='<option>Русский голос не найден · No Russian voice</option>'; document.getElementById('voiceWarn').classList.add('show'); return; }
+  document.getElementById('voiceWarn').classList.remove('show');
+  ruVoices.forEach((v,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=v.name+(v.localService?'':' (онлайн)'); if(v===curVoice)o.selected=true; sel.appendChild(o); });
+}
+if('speechSynthesis' in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; setTimeout(refreshVoices,800); }
+function setVoice(i){ curVoice=ruVoices[+i]||null; say('Сего́дня хо́лодно.'); }
+function setRate(r,b){ rate=r; document.querySelectorAll('#speeds button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); say('Отку́да ты?'); }
+function setPause(s,b){ pauseS=s; document.querySelectorAll('#pauses button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); }
+function stopAll(){ token++; if(window.speechSynthesis) speechSynthesis.cancel(); if(curAudio){curAudio.onended=null;curAudio.pause();curAudio=null;} }
+function sayText(t){ return plain(t).replace(/[^Ѐ-ӿ0-9\s.,!?—–\-]/g,' ').replace(/\s+/g,' ').trim(); }
+function tts(t, done, my){
+  if(!('speechSynthesis' in window)){ setTimeout(done,600); return; }
+  const u=new SpeechSynthesisUtterance(sayText(t)); u.lang='ru-RU'; if(curVoice)u.voice=curVoice; u.rate=rate;
+  let f=false; const fin=()=>{ if(!f){f=true; if(my===token) done();} }; u.onend=fin; u.onerror=fin;
+  speechSynthesis.speak(u);
+}
+function playAudio(uri, done, my){
+  curAudio=new Audio(uri); curAudio.onended=()=>{ if(my===token) done(); };
+  curAudio.play().catch(()=>{ if(my===token) done(); });
+}
+/* один раз (для «Ещё раз» и клавиатуры): запись (1-й дубль), иначе голос */
+function say(t, done){
+  stopAll(); const my=token, rec=REC[recKey(t)];
+  const fin=()=>{ if(done) done(); };
+  if(rec){ playAudio([].concat(rec)[0], fin, my); } else tts(t, fin, my);
+}
+/* три раза с паузами: дубль 1, дубль 2, женский голос (или голос ×3) */
+function sayThree(t, onStep, done){
+  stopAll(); const my=token, rec=[].concat(REC[recKey(t)]||[]);
+  const steps=[0,1,2].map(i=>(cb)=> rec[i] ? playAudio(rec[i], cb, my) : tts(t, cb, my));
+  let i=0;
+  const next=()=>{
+    if(my!==token) return;
+    if(i>=3){ done&&done(); return; }
+    onStep&&onStep(i+1);
+    steps[i++](()=>{ if(i<3) setTimeout(next, pauseS*1000); else setTimeout(next, 300); });
+  };
+  next();
+}
+
+/* ============================================================
+   ВАРИАНТ 1 · С ГОЛОСА
+   ============================================================ */
+let v1i=0, v1done=new Set();
+function openV1(){ v1i=0; v1done=new Set(); show('scr-v1'); v1render(); }
+function v1render(){
+  const it=ITEMS[v1i];
+  document.getElementById('v1num').textContent=v1i+1;
+  document.getElementById('v1of').innerHTML='из '+ITEMS.length+' · of '+ITEMS.length;
+  document.getElementById('v1rep').textContent='';
+  document.getElementById('v1word').innerHTML=''; document.getElementById('v1gl').innerHTML='';
+  document.getElementById('v1dots').innerHTML=ITEMS.map((_,k)=>`<i class="${k===v1i?'cur':v1done.has(k)?'done':''}"></i>`).join('');
+}
+function v1dictate(){
+  const b=document.getElementById('v1play'); b.disabled=true;
+  sayThree(ITEMS[v1i].ru, n=>{ document.getElementById('v1rep').textContent='🔊 '+n+' / 3'; },
+    ()=>{ b.disabled=false; v1done.add(v1i); document.getElementById('v1rep').textContent='✍️ Пиши! · Write! · '+(LANG==='ja'?'書いて！':LANG==='vi'?'Viết!':'寫下來！'); v1render_dots(); });
+}
+function v1render_dots(){ document.getElementById('v1dots').innerHTML=ITEMS.map((_,k)=>`<i class="${k===v1i?'cur':v1done.has(k)?'done':''}"></i>`).join(''); }
+function v1once(){ say(ITEMS[v1i].ru); }
+function v1go(d){ stopAll(); document.getElementById('v1play').disabled=false; v1i=Math.max(0,Math.min(ITEMS.length-1,v1i+d)); v1render(); }
+function v1peek(){ const it=ITEMS[v1i]; document.getElementById('v1word').innerHTML=acc(it.ru); document.getElementById('v1gl').innerHTML=L(it.zh,it.ja,it.vi)+' · '+it.en; }
+function v1key(){
+  if(v1done.size<ITEMS.length && !confirm('Показать все ответы? · Show all answers?')) return;
+  document.getElementById('keyTbl').innerHTML=ITEMS.map((it,k)=>`<tr><td>${k+1}</td><td><div class="ru">${acc(it.ru)}</div><div class="gl">${L(it.zh,it.ja,it.vi)} · ${it.en} · урок ${it.l}</div></td></tr>`).join('');
+  show('scr-key');
+}
+
+/* ============================================================
+   ВАРИАНТ 2 · КЛАВИАТУРА
+   ============================================================ */
+let v2i=0, v2ans=[], v2left=3, shift=false;
+function openV2(){ v2i=0; v2ans=[]; show('scr-v2'); buildKbd(); v2render(); }
+function v2render(){
+  document.getElementById('v2cnt').textContent=(v2i+1)+' / '+ITEMS.length;
+  v2left=3; updLeft();
+  const inp=document.getElementById('v2in'); inp.value=v2ans[v2i]||'';
+  document.getElementById('v2next').textContent = v2i<ITEMS.length-1 ? 'Дальше → · Next' : '✔ Проверить · Check';
+  setTimeout(()=>inp.focus({preventScroll:true}),50);
+}
+function updLeft(){
+  document.getElementById('v2left').innerHTML = 'Осталось прослушиваний: '+v2left+' · Listens left: '+v2left+' · '+L('剩下 '+v2left+' 次','残り '+v2left+' 回','Còn '+v2left+' lần');
+  document.getElementById('v2play').disabled = v2left<=0;
+}
+function v2listen(){ if(v2left<=0) return; v2left--; updLeft(); say(ITEMS[v2i].ru); document.getElementById('v2in').focus({preventScroll:true}); }
+function v2next(){
+  const v=document.getElementById('v2in').value;
+  if(!v.trim() && !confirm('Поле пустое. Дальше? · The field is empty. Continue?')) return;
+  v2ans[v2i]=v; stopAll();
+  if(v2i<ITEMS.length-1){ v2i++; v2render(); } else v2result();
+}
+/* --- проверка --- */
+function norm(s){
+  return (s||'').replace(/́/g,'').replace(/[‐‑‒–—―]/g,'—').replace(/(^|\s)-(\s|$)/g,'$1—$2').replace(/\s*—\s*/g,' — ').replace(/\s+([.,?!])/g,'$1').replace(/\s+/g,' ').trim();
+}
+const yo = s => s.replace(/ё/g,'е').replace(/Ё/g,'Е');
+function diffHTML(a, b){ /* a — ответ студента, b — правильный: LCS по символам */
+  const n=a.length, m=b.length, D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) D[i][j]= a[i]===b[j] ? D[i+1][j+1]+1 : Math.max(D[i+1][j],D[i][j+1]);
+  let i=0,j=0,out='';
+  const e=c=>c===' '?'&nbsp;':c.replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]));
+  while(i<n||j<m){
+    if(i<n&&j<m&&a[i]===b[j]){ out+=e(a[i]); i++; j++; }
+    else if(j<m&&(i>=n||D[i][j+1]>=D[i+1][j])){ out+=`<span class="m">${e(b[j])}</span>`; j++; }
+    else { out+=`<span class="x">${e(a[i])}</span>`; i++; }
+  }
+  return out;
+}
+function v2result(){
+  let ok=0, yoOnly=false;
+  const rows=ITEMS.map((it,k)=>{
+    const g=norm(v2ans[k]||''), r=norm(it.ru);
+    let good = g===r, soft=false;
+    if(!good && yo(g)===yo(r)){ good=true; soft=true; yoOnly=true; }
+    if(good) ok++;
+    const tr=`<div style="font-size:.8rem;color:var(--plum-soft)">${L(it.zh,it.ja,it.vi)} · ${it.en}</div>`;
+    return good
+      ? `<li><span class="ok">✓</span> <span class="right">${acc(it.ru)}</span>${soft?' <span style="font-size:.78rem;color:var(--plum-soft)">(е = ё)</span>':''}${tr}</li>`
+      : `<li><span class="bad">✗</span> <span class="diff">${g?diffHTML(g,r):'—'}</span><br>→ <span class="right">${acc(it.ru)}</span>${tr}</li>`;
+  });
+  show('scr-v2res');
+  document.getElementById('v2score').textContent=ok+' / '+ITEMS.length;
+  document.getElementById('v2note').innerHTML='<span class="x" style="background:var(--coral-l);color:var(--coral-d);text-decoration:line-through">абв</span> — лишнее · extra · '+L('多餘','余分','thừa')+
+    ' &nbsp; <span style="background:var(--butter-l);color:var(--butter-d);border-bottom:2px solid var(--butter-d)">абв</span> — пропущено · missing · '+L('漏掉','抜け','thiếu')+
+    (yoOnly?'<br>е вместо ё засчитывается · е instead of ё is accepted':'');
+  document.getElementById('v2list').innerHTML=rows.join('');
+}
+/* --- экранная клавиатура ЙЦУКЕН --- */
+const ROWS=[['ё','й','ц','у','к','е','н','г','ш','щ','з','х','ъ'],['ф','ы','в','а','п','р','о','л','д','ж','э'],['⇧','я','ч','с','м','и','т','ь','б','ю','⌫'],[',','.',':','?','!','—','␣']];
+function buildKbd(){
+  const k=document.getElementById('kbd');
+  k.innerHTML=ROWS.map(r=>'<div class="kr">'+r.map(c=>{
+    const cls = c==='⇧'||c==='⌫' ? 'k w' : c==='␣' ? 'k sp' : 'k';
+    return `<button type="button" class="${cls}${c==='⇧'&&shift?' on':''}" data-c="${c}">${c==='␣'?'пробел · space':(shift&&c.length===1&&/[а-яё]/.test(c)?c.toUpperCase():c)}</button>`;
+  }).join('')+'</div>').join('');
+  k.querySelectorAll('.k').forEach(b=>{
+    b.addEventListener('mousedown',e=>e.preventDefault());
+    b.addEventListener('click',()=>press(b.dataset.c));
+  });
+}
+function insert(t){
+  const inp=document.getElementById('v2in'), s=inp.selectionStart??inp.value.length, e=inp.selectionEnd??inp.value.length;
+  inp.value=inp.value.slice(0,s)+t+inp.value.slice(e); inp.selectionStart=inp.selectionEnd=s+t.length; inp.focus({preventScroll:true});
+}
+function press(c){
+  const inp=document.getElementById('v2in');
+  if(c==='⇧'){ shift=!shift; buildKbd(); return; }
+  if(c==='⌫'){ const s=inp.selectionStart??inp.value.length, e=inp.selectionEnd??s;
+    if(s!==e){ inp.value=inp.value.slice(0,s)+inp.value.slice(e); inp.selectionStart=inp.selectionEnd=s; }
+    else if(s>0){ inp.value=inp.value.slice(0,s-1)+inp.value.slice(s); inp.selectionStart=inp.selectionEnd=s-1; }
+    inp.focus({preventScroll:true}); return; }
+  if(c==='␣'){ insert(' '); return; }
+  if(c==='—'){ insert(' — '); return; }
+  let t=c; if(shift && /[а-яё]/.test(c)){ t=c.toUpperCase(); shift=false; buildKbd(); }
+  insert(t);
+}
+/* физическая клавиатура с латинской раскладкой → русские буквы по позиции ЙЦУКЕН */
+const MAP={Backquote:'ё',KeyQ:'й',KeyW:'ц',KeyE:'у',KeyR:'к',KeyT:'е',KeyY:'н',KeyU:'г',KeyI:'ш',KeyO:'щ',KeyP:'з',BracketLeft:'х',BracketRight:'ъ',
+  KeyA:'ф',KeyS:'ы',KeyD:'в',KeyF:'а',KeyG:'п',KeyH:'р',KeyJ:'о',KeyK:'л',KeyL:'д',Semicolon:'ж',Quote:'э',
+  KeyZ:'я',KeyX:'ч',KeyC:'с',KeyV:'м',KeyB:'и',KeyN:'т',KeyM:'ь',Comma:'б',Period:'ю'};
+document.getElementById('v2in').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ e.preventDefault(); v2next(); return; }
+  if(!document.getElementById('optMap').checked || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(!/^[\x20-\x7e]$/.test(e.key)) return;          /* уже кириллица — ничего не меняем */
+  if(MAP[e.code]){ e.preventDefault(); const c=MAP[e.code]; insert(e.shiftKey?c.toUpperCase():c); return; }
+  if(e.code==='Slash'){ e.preventDefault(); insert(e.shiftKey?',':'.'); return; }
+  if(e.code==='Digit7' && e.shiftKey){ e.preventDefault(); insert('?'); return; }
+});
+function toggleSys(){ document.getElementById('v2in').setAttribute('inputmode', document.getElementById('optSys').checked?'text':'none'); document.getElementById('kbd').style.display=document.getElementById('optSys').checked?'none':'block'; }
+</script>
+</body>
+</html>
